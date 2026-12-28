@@ -46,6 +46,7 @@ export default function SettingsPage() {
   // Edit modals / inline states
   const [editingShop, setEditingShop] = useState(false);
   const [editHours, setEditHours] = useState("9:00 AM – 10:00 PM");
+  const [sameWhatsapp, setSameWhatsapp] = useState(true);
   const [editingPharmacist, setEditingPharmacist] = useState(false);
   const [showAddStaff, setShowAddStaff] = useState(false);
   const [staffEmail, setStaffEmail] = useState("");
@@ -66,6 +67,10 @@ export default function SettingsPage() {
       setPharmacy(data.pharmacy);
       setRole(data.role);
       setEditHours(data.pharmacy.draftHours || "9:00 AM – 10:00 PM");
+      setSameWhatsapp(
+        !data.pharmacy.draftWhatsapp ||
+          data.pharmacy.draftWhatsapp === data.pharmacy.draftPhone
+      );
     } finally {
       setLoading(false);
     }
@@ -207,11 +212,15 @@ export default function SettingsPage() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   const fd = new FormData(e.currentTarget);
+                  const phoneVal = String(fd.get("draftPhone") || "");
+                  const waVal = sameWhatsapp
+                    ? phoneVal
+                    : String(fd.get("draftWhatsapp") || "") || phoneVal;
                   saveDraftFields({
                     draftName: String(fd.get("draftName") || ""),
                     draftAddress: String(fd.get("draftAddress") || ""),
-                    draftPhone: String(fd.get("draftPhone") || ""),
-                    draftWhatsapp: String(fd.get("draftPhone") || ""),
+                    draftPhone: phoneVal,
+                    draftWhatsapp: waVal,
                     draftHours: editHours,
                   });
                 }}
@@ -228,11 +237,31 @@ export default function SettingsPage() {
                   defaultValue={pharmacy.draftAddress}
                   className="rounded-lg border border-[#C4C5D5] py-1.5 px-3 text-[14px]"
                 />
-                <input
-                  name="draftPhone"
-                  defaultValue={pharmacy.draftPhone}
-                  className="rounded-lg border border-[#C4C5D5] py-1.5 px-3 font-mono text-[13px]"
-                />
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-[12px] font-semibold text-[#191C1E]">Call Number</span>
+                  <input
+                    name="draftPhone"
+                    defaultValue={pharmacy.draftPhone}
+                    className="rounded-lg border border-[#C4C5D5] py-1.5 px-3 font-mono text-[13px]"
+                  />
+                  <label className="inline-flex items-center gap-2 text-[12px] text-[#444653] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={sameWhatsapp}
+                      onChange={(e) => setSameWhatsapp(e.target.checked)}
+                      className="rounded border-[#757684] text-[#00288E]"
+                    />
+                    <span>Same number for WhatsApp</span>
+                  </label>
+                  {!sameWhatsapp && (
+                    <input
+                      name="draftWhatsapp"
+                      defaultValue={pharmacy.draftWhatsapp || pharmacy.draftPhone}
+                      placeholder="WhatsApp Number"
+                      className="rounded-lg border border-[#C4C5D5] py-1.5 px-3 font-mono text-[13px]"
+                    />
+                  )}
+                </div>
                 <div className="flex flex-col gap-1">
                   <span className="text-[12px] font-semibold text-[#191C1E]">Opening Hours</span>
                   <OpeningHoursPicker value={editHours} onChange={setEditHours} />
@@ -265,7 +294,12 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <dt className="text-[11px] font-semibold text-[#444653]">Call &amp; WhatsApp</dt>
-                  <dd className="font-mono text-[13px] text-[#191C1E]">{pharmacy.draftPhone}</dd>
+                  <dd className="font-mono text-[13px] text-[#191C1E]">
+                    {pharmacy.draftPhone}
+                    {pharmacy.draftWhatsapp && pharmacy.draftWhatsapp !== pharmacy.draftPhone
+                      ? ` (WhatsApp: ${pharmacy.draftWhatsapp})`
+                      : ""}
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-[11px] font-semibold text-[#444653]">Operating Hours</dt>

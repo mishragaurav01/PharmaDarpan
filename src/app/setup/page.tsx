@@ -15,6 +15,8 @@ export default function SetupWizardPage() {
   const [draftName, setDraftName] = useState("");
   const [draftAddress, setDraftAddress] = useState("");
   const [draftPhone, setDraftPhone] = useState("");
+  const [sameWhatsapp, setSameWhatsapp] = useState(true);
+  const [draftWhatsapp, setDraftWhatsapp] = useState("");
   const [draftHours, setDraftHours] = useState("9:00 AM – 10:00 PM");
   const [draftAccentColor, setDraftAccentColor] = useState<AccentColorKey>("indigo");
   const [draftLogoUrl, setDraftLogoUrl] = useState("");
@@ -89,7 +91,7 @@ export default function SetupWizardPage() {
           draftName,
           draftAddress,
           draftPhone,
-          draftWhatsapp: draftPhone,
+          draftWhatsapp: sameWhatsapp ? draftPhone : draftWhatsapp || draftPhone,
           draftHours,
           draftLogoUrl: draftLogoUrl || null,
           draftAccentColor,
@@ -210,9 +212,9 @@ export default function SetupWizardPage() {
               </div>
 
               <div className="flex flex-col gap-3">
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-1.5">
                   <label className="text-[12px] font-semibold text-[#191C1E]">
-                    Call / WhatsApp *
+                    Call Number *
                   </label>
                   <input
                     type="tel"
@@ -221,6 +223,29 @@ export default function SetupWizardPage() {
                     placeholder="+91 98390 12345"
                     className="w-full rounded-lg border border-[#C4C5D5] py-2 px-3 font-mono text-[13px]"
                   />
+                  <label className="inline-flex items-center gap-2 text-[12px] text-[#444653] cursor-pointer pt-0.5">
+                    <input
+                      type="checkbox"
+                      checked={sameWhatsapp}
+                      onChange={(e) => setSameWhatsapp(e.target.checked)}
+                      className="rounded border-[#757684] text-[#00288E]"
+                    />
+                    <span>Same number for WhatsApp</span>
+                  </label>
+                  {!sameWhatsapp && (
+                    <div className="flex flex-col gap-1 pt-1">
+                      <label className="text-[12px] font-semibold text-[#191C1E]">
+                        WhatsApp Number
+                      </label>
+                      <input
+                        type="tel"
+                        value={draftWhatsapp}
+                        onChange={(e) => setDraftWhatsapp(e.target.value)}
+                        placeholder="+91 98390 12345"
+                        className="w-full rounded-lg border border-[#C4C5D5] py-2 px-3 font-mono text-[13px]"
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="flex flex-col gap-1">
                   <label className="text-[12px] font-semibold text-[#191C1E]">Opening Hours</label>
