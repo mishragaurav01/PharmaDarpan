@@ -1,4 +1,4 @@
-export const BRAND_NAME = "PharmaPage";
+export const BRAND_NAME = "PharmaDarpan";
 
 export type AccentColorKey = "indigo" | "teal" | "green" | "terracotta";
 

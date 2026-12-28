@@ -1,11 +1,11 @@
 import nodemailer from "nodemailer";
 
 export async function sendOtpEmail(toEmail: string, code: string) {
-  const subject = `${code} is your PharmaPage verification code`;
-  const text = `Your PharmaPage sign-in code is: ${code}\n\nThis code expires in 10 minutes. If you did not request this, you can safely ignore this email.`;
+  const subject = `${code} is your PharmaDarpan verification code`;
+  const text = `Your PharmaDarpan sign-in code is: ${code}\n\nThis code expires in 10 minutes. If you did not request this, you can safely ignore this email.`;
   const html = `
     <div style="font-family: sans-serif; max-width: 440px; margin: 0 auto; padding: 24px; border: 1px solid #C4C5D5; border-radius: 12px; background: #FFFFFF;">
-      <p style="font-size: 12px; font-weight: 600; color: #00288E; margin: 0 0 8px;">PharmaPage Owner Portal</p>
+      <p style="font-size: 12px; font-weight: 600; color: #00288E; margin: 0 0 8px;">PharmaDarpan Owner Portal</p>
       <h2 style="font-size: 20px; color: #191C1E; margin: 0 0 12px;">Your verification code</h2>
       <div style="font-family: monospace; font-size: 32px; font-weight: 700; letter-spacing: 6px; color: #00288E; background: #F2F4F6; padding: 16px; text-align: center; border-radius: 8px; margin: 16px 0;">
         ${code}
@@ -22,7 +22,7 @@ export async function sendOtpEmail(toEmail: string, code: string) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: process.env.SMTP_FROM || "PharmaPage <onboarding@resend.dev>",
+        from: process.env.SMTP_FROM || "PharmaDarpan <onboarding@resend.dev>",
         to: [toEmail],
         subject,
         text,
@@ -48,7 +48,7 @@ export async function sendOtpEmail(toEmail: string, code: string) {
     });
 
     await transporter.sendMail({
-      from: process.env.SMTP_FROM || `PharmaPage <${process.env.SMTP_USER}>`,
+      from: process.env.SMTP_FROM || `PharmaDarpan <${process.env.SMTP_USER}>`,
       to: toEmail,
       subject,
       text,
@@ -58,5 +58,5 @@ export async function sendOtpEmail(toEmail: string, code: string) {
   }
 
   // Safe local/demo fallback when no email provider is configured yet
-  console.log(`[PharmaPage OTP] Email: ${toEmail} | Code: ${code}`);
+  console.log(`[PharmaDarpan OTP] Email: ${toEmail} | Code: ${code}`);
 }

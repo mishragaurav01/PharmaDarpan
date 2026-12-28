@@ -21,7 +21,7 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PharmaPage — Digital Storefront & Medicine Availability",
+  title: "PharmaDarpan — Digital Storefront & Medicine Availability",
   description:
     "Clean, mobile-first public pharmacy page, medicine stock lookup, and QR counter poster for independent retail pharmacies.",
 };

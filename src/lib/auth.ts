@@ -4,11 +4,11 @@ import crypto from "node:crypto";
 import { prisma } from "./prisma";
 import type { MemberRole } from "@prisma/client";
 
-const SESSION_COOKIE = "pharmapage_session";
+const SESSION_COOKIE = "pharmadarpan_session";
 
 function getSecretKey() {
   const secret =
-    process.env.AUTH_SECRET || "dev-only-pharmapage-secret-change-in-production";
+    process.env.AUTH_SECRET || "dev-only-pharmadarpan-secret-change-in-production";
   return new TextEncoder().encode(secret);
 }
 
