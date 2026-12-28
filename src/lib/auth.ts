@@ -35,7 +35,7 @@ export async function createSessionCookie(payload: SessionPayload) {
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: Boolean(process.env.NEXT_PUBLIC_APP_URL?.startsWith("https://")),
     sameSite: "lax",
     path: "/",
     maxAge: 60 * 60 * 24 * 14,
