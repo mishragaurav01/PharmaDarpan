@@ -211,6 +211,7 @@ export default function SettingsPage() {
                     draftName: String(fd.get("draftName") || ""),
                     draftAddress: String(fd.get("draftAddress") || ""),
                     draftPhone: String(fd.get("draftPhone") || ""),
+                    draftWhatsapp: String(fd.get("draftPhone") || ""),
                     draftHours: editHours,
                   });
                 }}
