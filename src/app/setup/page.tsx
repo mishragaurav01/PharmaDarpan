@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ACCENT_PRESETS, BRAND_NAME, type AccentColorKey } from "@/lib/theme";
+import { OpeningHoursPicker } from "@/components/OpeningHoursPicker";
 
 export default function SetupWizardPage() {
   const router = useRouter();
@@ -208,7 +209,7 @@ export default function SetupWizardPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
                   <label className="text-[12px] font-semibold text-[#191C1E]">
                     Call / WhatsApp *
@@ -223,12 +224,7 @@ export default function SetupWizardPage() {
                 </div>
                 <div className="flex flex-col gap-1">
                   <label className="text-[12px] font-semibold text-[#191C1E]">Opening Hours</label>
-                  <input
-                    type="text"
-                    value={draftHours}
-                    onChange={(e) => setDraftHours(e.target.value)}
-                    className="w-full rounded-lg border border-[#C4C5D5] py-2 px-3 text-[14px]"
-                  />
+                  <OpeningHoursPicker value={draftHours} onChange={setDraftHours} />
                 </div>
               </div>
 

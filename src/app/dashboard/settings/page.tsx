@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { OwnerShell } from "@/components/OwnerShell";
 import { ACCENT_PRESETS, type AccentColorKey } from "@/lib/theme";
+import { OpeningHoursPicker } from "@/components/OpeningHoursPicker";
 
 interface StaffMember {
   id: string;
@@ -44,6 +45,7 @@ export default function SettingsPage() {
 
   // Edit modals / inline states
   const [editingShop, setEditingShop] = useState(false);
+  const [editHours, setEditHours] = useState("9:00 AM – 10:00 PM");
   const [editingPharmacist, setEditingPharmacist] = useState(false);
   const [showAddStaff, setShowAddStaff] = useState(false);
   const [staffEmail, setStaffEmail] = useState("");
@@ -63,6 +65,7 @@ export default function SettingsPage() {
       }
       setPharmacy(data.pharmacy);
       setRole(data.role);
+      setEditHours(data.pharmacy.draftHours || "9:00 AM – 10:00 PM");
     } finally {
       setLoading(false);
     }
@@ -208,7 +211,7 @@ export default function SettingsPage() {
                     draftName: String(fd.get("draftName") || ""),
                     draftAddress: String(fd.get("draftAddress") || ""),
                     draftPhone: String(fd.get("draftPhone") || ""),
-                    draftHours: String(fd.get("draftHours") || ""),
+                    draftHours: editHours,
                   });
                 }}
                 className="flex flex-col gap-3"
@@ -229,11 +232,10 @@ export default function SettingsPage() {
                   defaultValue={pharmacy.draftPhone}
                   className="rounded-lg border border-[#C4C5D5] py-1.5 px-3 font-mono text-[13px]"
                 />
-                <input
-                  name="draftHours"
-                  defaultValue={pharmacy.draftHours || ""}
-                  className="rounded-lg border border-[#C4C5D5] py-1.5 px-3 text-[14px]"
-                />
+                <div className="flex flex-col gap-1">
+                  <span className="text-[12px] font-semibold text-[#191C1E]">Opening Hours</span>
+                  <OpeningHoursPicker value={editHours} onChange={setEditHours} />
+                </div>
                 <div className="flex items-center gap-2 pt-1">
                   {(Object.keys(ACCENT_PRESETS) as AccentColorKey[]).map((key) => (
                     <button
