@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+  --color-light-primary: #00288E;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #1E40AF;
+  --color-light-secondary: #006A61;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #86F2E4;
+  --color-light-on-secondary-container: #004D46;
+  --color-light-tertiary: #611E00;
+  --color-light-error: #BA1A1A;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-surface: #F8F9FB;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F4F6;
+  --color-light-surface-container: #EDEEF0;
+  --color-light-on-surface: #191C1E;
+  --color-light-on-surface-variant: #444653;
+  --color-light-outline: #757684;
+  --color-light-outline-variant: #C4C5D5;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-headline: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-instrument-sans), sans-serif;
+  --font-mono: var(--font-space-mono), monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F8F9FB;
+  color: #191C1E;
+  font-family: var(--font-instrument-sans), sans-serif;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
 }

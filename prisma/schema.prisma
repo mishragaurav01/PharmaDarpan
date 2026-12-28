@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MemberRole {
+  OWNER
+  STAFF
+}
+
+enum PublicationSource {
+  EXCEL_SNAPSHOT
+  EXCEL_ADD_UPDATE
+  QUICK_EDIT
+  PROFILE_PUBLISH
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  memberships  Membership[]
+  publications StockPublication[]
+}
+
+model OtpToken {
+  id        String    @id @default(cuid())
+  email     String
+  codeHash  String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([email, createdAt])
+}
+
+model Pharmacy {
+  id                           String    @id @default(cuid())
+  slug                         String    @unique
+  isPublished                  Boolean   @default(false)
+  hasUnpublishedProfileChanges Boolean   @default(false)
+  hasUnpublishedStockChanges   Boolean   @default(false)
+  lastStockPublishedAt         DateTime?
+  createdAt                    DateTime  @default(now())
+  updatedAt                    DateTime  @updatedAt
+
+  // Draft Shop & Licence fields
+  draftName             String
+  draftAddress          String
+  draftPhone            String
+  draftWhatsapp         String?
+  draftHours            String?
+  draftLogoUrl          String?
+  draftAccentColor      String    @default("indigo")
+  draftLicenceNumber    String?
+  draftLicenceCategory  String?
+  draftLicenceHolder    String?
+  draftLicenceValidUpto String?
+  draftLicenceDocKey    String?   // Private — never exposed publicly
+
+  // Draft Pharmacist fields
+  draftPharmacistName     String?
+  draftPharmacistQual     String?
+  draftPharmacistRegNo    String?
+  draftPharmacistPhotoUrl String?
+  draftPharmacistConsent  Boolean  @default(false)
+
+  // Published Shop & Licence fields (read by public page)
+  publishedName             String?
+  publishedAddress          String?
+  publishedPhone            String?
+  publishedWhatsapp         String?
+  publishedHours            String?
+  publishedLogoUrl          String?
+  publishedAccentColor      String    @default("indigo")
+  publishedLicenceNumber    String?
+  publishedLicenceCategory  String?
+  publishedLicenceHolder    String?
+  publishedLicenceValidUpto String?
+
+  // Published Pharmacist fields (read by public page)
+  publishedPharmacistName     String?
+  publishedPharmacistQual     String?
+  publishedPharmacistRegNo    String?
+  publishedPharmacistPhotoUrl String?
+
+  // Saved 1-time CSV/XLSX column mapping
+  columnMapping Json?
+
+  memberships        Membership[]
+  draftMedicines     MedicineDraft[]
+  publishedMedicines MedicinePublished[]
+  publications       StockPublication[]
+  auditLogs          AuditLog[]
+}
+
+model Membership {
+  id         String     @id @default(cuid())
+  userId     String
+  pharmacyId String
+  role       MemberRole @default(STAFF)
+  staffName  String?
+  createdAt  DateTime   @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pharmacy Pharmacy @relation(fields: [pharmacyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, pharmacyId])
+  @@index([pharmacyId])
+}
+
+model MedicineDraft {
+  id           String   @id @default(cuid())
+  pharmacyId   String
+  name         String
+  saltOrBrand  String?
+  manufacturer String?
+  internalQty  Int?     // Private — never exposed on public page
+  isAvailable  Boolean  @default(true)
+  isDirty      Boolean  @default(false)
+  updatedAt    DateTime @updatedAt
+
+  pharmacy Pharmacy @relation(fields: [pharmacyId], references: [id], onDelete: Cascade)
+
+  @@unique([pharmacyId, name])
+  @@index([pharmacyId, name])
+}
+
+model MedicinePublished {
+  id           String   @id @default(cuid())
+  pharmacyId   String
+  name         String
+  saltOrBrand  String?
+  manufacturer String?
+  isAvailable  Boolean  @default(true)
+  updatedAt    DateTime @updatedAt
+
+  pharmacy Pharmacy @relation(fields: [pharmacyId], references: [id], onDelete: Cascade)
+
+  @@index([pharmacyId, name])
+  @@index([pharmacyId, isAvailable])
+}
+
+model StockPublication {
+  id                String            @id @default(cuid())
+  pharmacyId        String
+  publishedByUserId String?
+  publishedByName   String
+  sourceType        PublicationSource
+  sourceFileName    String?
+  totalAvailable    Int               @default(0)
+  totalOutOfStock   Int               @default(0)
+  addedCount        Int               @default(0)
+  createdAt         DateTime          @default(now())
+
+  pharmacy    Pharmacy @relation(fields: [pharmacyId], references: [id], onDelete: Cascade)
+  publishedBy User?    @relation(fields: [publishedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([pharmacyId, createdAt])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  pharmacyId  String
+  actorUserId String?
+  actorEmail  String
+  action      String
+  details     Json?
+  createdAt   DateTime @default(now())
+
+  pharmacy Pharmacy @relation(fields: [pharmacyId], references: [id], onDelete: Cascade)
+
+  @@index([pharmacyId, createdAt])
+}
